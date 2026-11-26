@@ -107,9 +107,7 @@ function TelaInicial({ onComecar }: TelaInicialProps) {
           <Sparkles size={21} />
         </motion.button>
 
-        <p className="assinatura">
-          ✨ Prepare-se para viver momentos mágicos ✨
-        </p>
+        
 
       </motion.div>
 
@@ -117,9 +115,7 @@ function TelaInicial({ onComecar }: TelaInicialProps) {
       <div className="lanterna lanterna-2">🏮</div>
       <div className="lanterna lanterna-3">🏮</div>
 
-      <div className="rodape">
-        Um aniversário mágico para a princesa Ariella 💜
-      </div>
+     
 
     </main>
   );

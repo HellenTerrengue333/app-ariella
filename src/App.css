@@ -1,10 +1,6 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
 
-/* =====================================
-   CONFIGURAÇÕES GERAIS
-===================================== */
-
 * {
   margin: 0;
   padding: 0;
@@ -22,18 +18,22 @@
 }
 
 html {
+  width: 100%;
   min-width: 320px;
   min-height: 100%;
   scroll-behavior: smooth;
 }
 
 body {
+  width: 100%;
   min-width: 320px;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 button {
   font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
 button:focus-visible {
@@ -42,23 +42,27 @@ button:focus-visible {
 }
 
 .app {
-  min-height: 100vh;
   width: 100%;
-  overflow: hidden;
+  min-height: 100vh;
+  overflow-x: clip;
 }
 
-/* =====================================
-   TELA INICIAL
-===================================== */
+.tela-inicial,
+.tela-jogos,
+.tela-quebra-cabeca,
+.tela-memoria {
+  position: relative;
+  isolation: isolate;
+}
 
 .tela-inicial {
-  position: relative;
-  min-height: 100vh;
-  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 45px 20px;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 40px 20px;
   overflow: hidden;
   background:
     radial-gradient(circle at 15% 20%, #ffe4f5 0, transparent 30%),
@@ -66,7 +70,23 @@ button:focus-visible {
     linear-gradient(135deg, #fceefa, #f4e5ff, #fff0f7);
 }
 
-.fundo-decorativo {
+.tela-inicial::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  right: 2%;
+  bottom: 0;
+  width: clamp(300px, 34vw, 480px);
+  height: min(88vh, 720px);
+  background-image: url('/images/rapunzel.png');
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: contain;
+  pointer-events: none;
+}
+
+.fundo-decorativo,
+.particulas {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -104,12 +124,6 @@ button:focus-visible {
   animation-delay: 1.5s;
 }
 
-.particulas {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
 .particula {
   position: absolute;
   width: 6px;
@@ -122,56 +136,61 @@ button:focus-visible {
 
 .cartao-inicial {
   position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 650px;
-  padding: 55px 35px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: min(540px, 90vw);
+  aspect-ratio: 1;
+  padding: clamp(25px, 4vw, 48px);
   text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 35px;
-  background: rgba(255, 255, 255, 0.76);
-  box-shadow: 0 20px 60px rgba(116, 70, 145, 0.14);
-  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  border-radius: 38px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 25px 70px rgba(116, 70, 145, 0.18);
+  backdrop-filter: blur(14px);
 }
 
 .decoracao-superior {
+  margin-bottom: 18px;
   color: #bd8b45;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 4px;
-  margin-bottom: 22px;
+  letter-spacing: 3px;
 }
 
 .coroa-container {
   display: flex;
   justify-content: center;
+  margin-bottom: 12px;
   color: #d7a849;
-  margin-bottom: 15px;
 }
 
 .subtitulo {
+  margin-bottom: 10px;
   color: #a16cbb;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 5px;
-  margin-bottom: 12px;
+  letter-spacing: 4px;
 }
 
 .cartao-inicial h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(35px, 7vw, 58px);
-  line-height: 1.15;
   color: #79469a;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 48px);
   font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: break-word;
 }
 
 .cartao-inicial h1 span {
   display: block;
   margin-top: 5px;
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(55px, 10vw, 85px);
-  font-weight: 400;
   color: #bd75b9;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(52px, 6vw, 76px);
+  font-weight: 400;
 }
 
 .divisor {
@@ -179,36 +198,37 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  margin: 25px 0;
+  margin: 18px 0;
   color: #d9ad55;
 }
 
 .divisor::before,
 .divisor::after {
-  content: '';
-  width: 65px;
+  width: 55px;
   height: 1px;
   background: #e4c77f;
+  content: '';
 }
 
 .idade {
   display: inline-block;
-  padding: 10px 27px;
+  margin-bottom: 14px;
+  padding: 8px 24px;
   border: 1px solid #e8c77c;
   border-radius: 30px;
   color: #a16d39;
   background: #fff8e8;
   font-family: 'Playfair Display', serif;
-  font-size: 25px;
-  margin-bottom: 20px;
+  font-size: 23px;
 }
 
 .mensagem {
-  max-width: 440px;
-  margin: 0 auto 30px;
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto 22px;
   color: #92729f;
-  font-size: 15px;
-  line-height: 1.9;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 .botao-comecar {
@@ -216,13 +236,14 @@ button:focus-visible {
   justify-content: center;
   align-items: center;
   gap: 12px;
-  padding: 16px 32px;
+  max-width: 100%;
+  padding: 14px 28px;
   border: none;
   border-radius: 35px;
   color: white;
   background: linear-gradient(135deg, #bd82d4, #8d55b2);
   box-shadow: 0 8px 20px rgba(139, 82, 177, 0.25);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.3s, box-shadow 0.3s;
@@ -234,16 +255,17 @@ button:focus-visible {
 }
 
 .assinatura {
-  margin-top: 28px;
+  margin-top: 18px;
   color: #b18bc1;
   font-family: 'Great Vibes', cursive;
-  font-size: 30px;
+  font-size: 27px;
 }
 
 .lanterna-1,
 .lanterna-2 {
   position: absolute;
   font-size: 42px;
+  pointer-events: none;
   animation: flutuar 4s ease-in-out infinite;
 }
 
@@ -259,15 +281,11 @@ button:focus-visible {
 }
 
 .rodape {
-  margin-top: 25px;
+  margin-top: 15px;
   color: #b49bc0;
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 1px;
 }
-
-/* =====================================
-   ANIMAÇÕES
-===================================== */
 
 @keyframes flutuar {
   0%, 100% {
@@ -291,17 +309,15 @@ button:focus-visible {
   }
 }
 
-/* =====================================
-   TELA DE SELEÇÃO DOS JOGOS
-===================================== */
-
 .tela-jogos {
-  min-height: 100vh;
-  padding: 45px 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 45px 20px;
   text-align: center;
   background:
     radial-gradient(circle at top left, #ffe8f7, transparent 40%),
@@ -309,38 +325,41 @@ button:focus-visible {
 }
 
 .menu-jogos {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 900px;
 }
 
 .coroa-menu {
-  color: #d6a849;
   margin-bottom: 12px;
+  color: #d6a849;
 }
 
 .menu-jogos h1 {
+  margin-bottom: 12px;
+  color: #79469a;
   font-family: 'Playfair Display', serif;
   font-size: clamp(32px, 6vw, 45px);
-  color: #79469a;
-  margin-bottom: 12px;
 }
 
 .subtitulo-menu {
+  margin-bottom: 12px;
   color: #a46fbd;
   font-size: 16px;
-  margin-bottom: 12px;
 }
 
 .descricao-menu {
+  margin-bottom: 35px;
   color: #9b82a9;
   font-size: 14px;
-  margin-bottom: 35px;
 }
 
 .opcoes-jogos {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 25px;
+  width: 100%;
   max-width: 700px;
   margin: 0 auto;
 }
@@ -348,13 +367,15 @@ button:focus-visible {
 .card-jogo {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
+  min-width: 0;
   padding: 35px 25px;
   border: 2px solid rgba(255, 255, 255, 0.9);
   border-radius: 28px;
+  color: #79469a;
   background: rgba(255, 255, 255, 0.82);
   box-shadow: 0 12px 30px rgba(115, 69, 145, 0.12);
-  color: #79469a;
   cursor: pointer;
   transition: transform 0.3s, box-shadow 0.3s;
 }
@@ -376,6 +397,7 @@ button:focus-visible {
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-shrink: 0;
   width: 90px;
   height: 90px;
   margin-bottom: 20px;
@@ -389,39 +411,39 @@ button:focus-visible {
 }
 
 .card-jogo h2 {
+  margin-bottom: 10px;
   font-family: 'Playfair Display', serif;
   font-size: 25px;
-  margin-bottom: 10px;
 }
 
 .card-jogo p {
+  margin-bottom: 22px;
   color: #9b82a9;
   font-size: 13px;
   line-height: 1.7;
-  margin-bottom: 22px;
 }
 
 .jogar {
   display: inline-flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   padding: 11px 25px;
   border-radius: 25px;
-  background: #f0e2fa;
   color: #8244a5;
+  background: #f0e2fa;
   font-size: 13px;
   font-weight: 600;
 }
 
 .card-memoria .jogar {
-  background: #fce5f3;
   color: #b45f9d;
+  background: #fce5f3;
 }
 
 .botao-voltar {
   display: inline-flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   gap: 8px;
   margin-top: 30px;
   padding: 12px 24px;
@@ -444,39 +466,38 @@ button:focus-visible {
   font-size: 12px;
 }
 
-/* =====================================
-   QUEBRA-CABEÇA
-===================================== */
-
 .tela-quebra-cabeca {
-  min-height: 100vh;
-  padding: 30px 20px 40px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 30px 20px 40px;
+  color: #79469a;
   background:
     radial-gradient(circle at top left, #ffe8f7, transparent 40%),
     linear-gradient(135deg, #f7eaff, #fce8f4, #eee3ff);
-  color: #79469a;
 }
 
 .cabecalho-puzzle {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 850px;
-  text-align: center;
   margin-bottom: 25px;
+  text-align: center;
 }
 
 .voltar-puzzle {
   display: inline-flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   gap: 8px;
   padding: 10px 18px;
   border: 1px solid #d9b9e9;
   border-radius: 25px;
-  background: rgba(255, 255, 255, 0.8);
   color: #8244a5;
+  background: rgba(255, 255, 255, 0.8);
   font-size: 13px;
   cursor: pointer;
   transition: background 0.2s;
@@ -486,13 +507,15 @@ button:focus-visible {
   background: white;
 }
 
-.cabecalho-puzzle > .voltar-puzzle {
+.cabecalho-puzzle > .voltar-puzzle,
+.cabecalho-memoria > .voltar-puzzle {
   display: flex;
   width: fit-content;
   margin-bottom: 20px;
 }
 
-.titulo-puzzle {
+.titulo-puzzle,
+.titulo-memoria {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -500,7 +523,8 @@ button:focus-visible {
   color: #8244a5;
 }
 
-.titulo-puzzle h1 {
+.titulo-puzzle h1,
+.titulo-memoria h1 {
   font-family: 'Playfair Display', serif;
   font-size: clamp(25px, 5vw, 38px);
 }
@@ -512,6 +536,8 @@ button:focus-visible {
 }
 
 .escolher-foto {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 650px;
   margin-bottom: 20px;
@@ -561,14 +587,20 @@ button:focus-visible {
   box-shadow: 0 0 0 2px #f8e3a5;
 }
 
-.painel-puzzle {
+.painel-puzzle,
+.painel-memoria {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: 500px;
-  padding: 25px;
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 28px;
   background: rgba(255, 255, 255, 0.82);
   box-shadow: 0 12px 35px rgba(111, 62, 140, 0.13);
+}
+
+.painel-puzzle {
+  max-width: 500px;
+  padding: 25px;
 }
 
 .informacoes-puzzle {
@@ -582,11 +614,9 @@ button:focus-visible {
   font-weight: 600;
 }
 
-/* PEÇAS MAIS PRÓXIMAS */
-
 .tabuleiro-puzzle {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   width: 100%;
   max-width: 390px;
@@ -615,9 +645,9 @@ button:focus-visible {
 }
 
 .peca-selecionada {
+  z-index: 2;
   border: 4px solid #e6b84f;
   box-shadow: 0 0 12px rgba(230, 184, 79, 0.7);
-  z-index: 2;
 }
 
 .instrucao-puzzle {
@@ -628,35 +658,39 @@ button:focus-visible {
   line-height: 1.7;
 }
 
-.mensagem-vitoria {
+.mensagem-vitoria,
+.vitoria-memoria {
   margin-top: 25px;
   padding: 25px 15px;
   border-radius: 20px;
-  text-align: center;
   color: #8653a0;
   background: #fff0fa;
+  text-align: center;
 }
 
-.mensagem-vitoria svg {
+.mensagem-vitoria svg,
+.vitoria-memoria svg {
   color: #d6a849;
 }
 
-.mensagem-vitoria h2 {
+.mensagem-vitoria h2,
+.vitoria-memoria h2 {
   margin: 10px 0;
   font-family: 'Playfair Display', serif;
   font-size: 27px;
 }
 
 .mensagem-vitoria p {
-  font-size: 14px;
   margin-bottom: 8px;
+  font-size: 14px;
 }
 
 .mensagem-vitoria span {
   font-size: 12px;
 }
 
-.novo-jogo-puzzle {
+.novo-jogo-puzzle,
+.novo-jogo-memoria {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -673,75 +707,54 @@ button:focus-visible {
   transition: transform 0.2s;
 }
 
-.novo-jogo-puzzle:hover {
+.novo-jogo-puzzle:hover,
+.novo-jogo-memoria:hover {
   transform: translateY(-3px);
 }
 
-.decoracao-puzzle {
+.decoracao-puzzle,
+.decoracao-memoria {
   margin-top: 25px;
   color: #a176b7;
   font-size: 14px;
   text-align: center;
 }
 
-/* =====================================
-   JOGO DA MEMÓRIA
-===================================== */
-
 .tela-memoria {
-  min-height: 100vh;
-  padding: 35px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px 20px;
+  color: #713d91;
   background:
     radial-gradient(circle at top left, #fff0fa, transparent 40%),
     linear-gradient(135deg, #f8eaff, #fce5f2, #eee1ff);
-  color: #713d91;
 }
 
 .cabecalho-memoria {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 850px;
-  text-align: center;
   margin-bottom: 25px;
-}
-
-.cabecalho-memoria > .voltar-puzzle {
-  display: flex;
-  width: fit-content;
-  margin-bottom: 20px;
+  text-align: center;
 }
 
 .titulo-memoria {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
   margin-top: 25px;
-  color: #8244a5;
-}
-
-.titulo-memoria h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(25px, 5vw, 38px);
-  margin: 0;
 }
 
 .cabecalho-memoria p {
+  margin-top: 12px;
   color: #9168a5;
   font-size: 15px;
-  margin-top: 12px;
 }
 
 .painel-memoria {
-  width: 100%;
   max-width: 650px;
   padding: 25px;
-  border-radius: 28px;
-  background: rgba(255, 255, 255, 0.78);
-  box-shadow: 0 12px 35px rgba(111, 62, 140, 0.13);
-  border: 1px solid rgba(255, 255, 255, 0.9);
 }
 
 .estatisticas-memoria {
@@ -752,8 +765,8 @@ button:focus-visible {
   gap: 12px;
   margin-bottom: 22px;
   color: #8244a5;
-  font-weight: 600;
   font-size: 14px;
+  font-weight: 600;
 }
 
 .estatisticas-memoria div {
@@ -776,8 +789,8 @@ button:focus-visible {
   border: 3px solid #d9b5ed;
   border-radius: 17px;
   background: linear-gradient(145deg, #a66acb, #70449e);
-  cursor: pointer;
   box-shadow: 0 4px 10px rgba(100, 55, 130, 0.16);
+  cursor: pointer;
   transition: border-color 0.2s, transform 0.2s;
 }
 
@@ -793,13 +806,13 @@ button:focus-visible {
 }
 
 .verso-carta {
-  width: 100%;
-  height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 7px;
+  width: 100%;
+  height: 100%;
   color: #fff2b5;
   background: linear-gradient(145deg, #a66acb, #70449e);
 }
@@ -814,27 +827,13 @@ button:focus-visible {
 }
 
 .vitoria-memoria {
-  text-align: center;
   margin: 25px 0;
   padding: 22px;
-  border-radius: 20px;
-  color: #8651a0;
-  background: #fff0fa;
-}
-
-.vitoria-memoria svg {
-  color: #d6a43f;
-}
-
-.vitoria-memoria h2 {
-  margin: 10px 0;
-  font-family: 'Playfair Display', serif;
-  font-size: 27px;
 }
 
 .vitoria-memoria p {
-  font-size: 16px;
   margin-bottom: 8px;
+  font-size: 16px;
 }
 
 .vitoria-memoria span {
@@ -842,110 +841,266 @@ button:focus-visible {
 }
 
 .novo-jogo-memoria {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 9px;
-  margin: 25px auto 0;
-  padding: 13px 24px;
-  border: none;
-  border-radius: 30px;
-  background: linear-gradient(135deg, #a66acb, #8244a5);
-  color: white;
   font-family: 'Poppins', sans-serif;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.2s;
 }
 
-.novo-jogo-memoria:hover {
-  transform: translateY(-3px);
-}
-
-.decoracao-memoria {
-  margin-top: 25px;
-  color: #a176b7;
-  font-size: 14px;
-  text-align: center;
-}
-
-/* =====================================
-   RESPONSIVIDADE - CELULAR
-===================================== */
-
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   .tela-inicial {
-    padding: 25px 15px;
+    padding: 35px 20px;
+  }
+
+  .tela-inicial::after {
+    right: -4%;
+    width: 330px;
+    height: 65vh;
   }
 
   .cartao-inicial {
-    padding: 40px 22px;
-    border-radius: 25px;
+    width: min(500px, 65vw);
+    padding: 28px;
+  }
+
+  .cartao-inicial h1 {
+    font-size: clamp(28px, 4vw, 40px);
+  }
+
+  .cartao-inicial h1 span {
+    font-size: clamp(48px, 6vw, 65px);
+  }
+}
+
+@media (max-width: 600px) {
+  .tela-inicial {
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    padding: 25px 14px 190px;
+  }
+
+  .tela-inicial::after {
+    right: 50%;
+    bottom: 0;
+    width: 220px;
+    height: 220px;
+    transform: translateX(50%);
+  }
+
+  .cartao-inicial {
+    width: min(100%, 430px);
+    aspect-ratio: 1;
+    min-height: 0;
+    padding: 25px 18px;
+    border-radius: 27px;
   }
 
   .decoracao-superior {
+    margin-bottom: 12px;
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .coroa-container {
+    margin-bottom: 8px;
+  }
+
+  .subtitulo {
+    margin-bottom: 8px;
     font-size: 10px;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
+  }
+
+  .cartao-inicial h1 {
+    font-size: clamp(27px, 8vw, 38px);
+  }
+
+  .cartao-inicial h1 span {
+    font-size: clamp(45px, 13vw, 60px);
+  }
+
+  .divisor {
+    margin: 12px 0;
+  }
+
+  .idade {
+    margin-bottom: 10px;
+    padding: 7px 20px;
+    font-size: 19px;
   }
 
   .mensagem {
-    font-size: 13px;
+    margin-bottom: 15px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .botao-comecar {
+    padding: 12px 20px;
+    font-size: 12px;
+  }
+
+  .assinatura {
+    margin-top: 12px;
+    font-size: 24px;
+  }
+
+  .rodape {
+    margin-top: 10px;
+    font-size: 8px;
+  }
+
+  .flor {
+    font-size: 24px;
   }
 
   .lanterna-1,
   .lanterna-2 {
-    font-size: 30px;
+    font-size: 25px;
+  }
+
+  .lanterna-1 {
+    top: 3%;
+    right: 4%;
+  }
+
+  .lanterna-2 {
+    bottom: 3%;
+    left: 4%;
   }
 
   .tela-jogos {
-    padding: 30px 15px;
+    justify-content: flex-start;
+    min-height: 100svh;
+    padding: 35px 16px 25px;
+  }
+
+  .menu-jogos h1 {
+    font-size: 31px;
+  }
+
+  .subtitulo-menu {
+    font-size: 14px;
+  }
+
+  .descricao-menu {
+    margin-bottom: 22px;
+    font-size: 12px;
   }
 
   .opcoes-jogos {
     grid-template-columns: 1fr;
-    max-width: 380px;
-    gap: 18px;
+    gap: 15px;
+    max-width: 360px;
   }
 
   .card-jogo {
-    padding: 28px 20px;
+    padding: 22px 18px;
+    border-radius: 22px;
   }
 
   .icone-jogo {
-    width: 75px;
-    height: 75px;
+    width: 62px;
+    height: 62px;
+    margin-bottom: 12px;
   }
 
-  .tela-quebra-cabeca {
-    padding: 22px 12px 30px;
+  .card-jogo h2 {
+    font-size: 21px;
   }
 
-  .titulo-puzzle {
-    gap: 7px;
+  .card-jogo p {
+    margin-bottom: 15px;
+    font-size: 12px;
   }
 
-  .titulo-puzzle h1 {
-    font-size: 25px;
+  .jogar {
+    padding: 9px 22px;
+    font-size: 12px;
+  }
+
+  .botao-voltar {
+    margin-top: 20px;
+  }
+
+  .rodape-menu {
+    margin-top: 20px;
+    font-size: 11px;
+  }
+
+  .tela-quebra-cabeca,
+  .tela-memoria {
+    min-height: 100svh;
+    padding: 20px 12px 28px;
+  }
+
+  .cabecalho-puzzle,
+  .cabecalho-memoria {
+    margin-bottom: 18px;
+  }
+
+  .cabecalho-puzzle > .voltar-puzzle,
+  .cabecalho-memoria > .voltar-puzzle {
+    margin-bottom: 17px;
+  }
+
+  .titulo-puzzle,
+  .titulo-memoria {
+    gap: 6px;
+  }
+
+  .titulo-puzzle h1,
+  .titulo-memoria h1 {
+    font-size: clamp(21px, 6vw, 27px);
+  }
+
+  .titulo-puzzle svg,
+  .titulo-memoria svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+  }
+
+  .cabecalho-puzzle > p,
+  .cabecalho-memoria p {
+    font-size: 12px;
   }
 
   .escolher-foto {
-    padding: 15px;
+    margin-bottom: 14px;
+    padding: 13px;
+    border-radius: 17px;
+  }
+
+  .escolher-foto h3 {
+    margin-bottom: 11px;
+    font-size: 16px;
   }
 
   .lista-fotos {
-    gap: 7px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
   }
 
   .miniatura-foto {
-    border-radius: 9px;
     border-width: 2px;
+    border-radius: 8px;
   }
 
-  .painel-puzzle {
-    padding: 15px;
+  .painel-puzzle,
+  .painel-memoria {
+    padding: 13px;
+    border-radius: 20px;
+  }
+
+  .informacoes-puzzle {
+    justify-content: space-between;
+    gap: 7px;
+    margin-bottom: 13px;
+    font-size: 11px;
   }
 
   .tabuleiro-puzzle {
+    width: 100%;
+    max-width: min(390px, 100%);
     gap: 1px;
     padding: 1px;
   }
@@ -955,51 +1110,131 @@ button:focus-visible {
     border-radius: 1px;
   }
 
-  .tela-memoria {
-    padding: 22px 12px;
+  .peca-selecionada {
+    border-width: 3px;
   }
 
-  .titulo-memoria {
-    gap: 7px;
+  .instrucao-puzzle {
+    margin-top: 13px;
+    font-size: 11px;
   }
 
-  .titulo-memoria h1 {
-    font-size: 25px;
-  }
-
-  .painel-memoria {
-    padding: 15px;
-  }
-
-  .tabuleiro-memoria {
-    gap: 8px;
-  }
-
-  .carta-memoria {
-    border-radius: 12px;
-    border-width: 2px;
-  }
-
-  .estatisticas-memoria {
+  .novo-jogo-puzzle,
+  .novo-jogo-memoria {
+    width: 100%;
+    max-width: 260px;
+    margin-top: 18px;
+    padding: 12px 14px;
     font-size: 12px;
   }
 
+  .decoracao-puzzle,
+  .decoracao-memoria {
+    margin-top: 18px;
+    font-size: 11px;
+  }
+
+  .titulo-memoria {
+    margin-top: 10px;
+  }
+
+  .painel-memoria {
+    max-width: 430px;
+  }
+
+  .estatisticas-memoria {
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 15px;
+    font-size: 11px;
+  }
+
+  .estatisticas-memoria div {
+    gap: 5px;
+  }
+
+  .estatisticas-memoria svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .tabuleiro-memoria {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .carta-memoria {
+    border-width: 2px;
+    border-radius: 9px;
+  }
+
+  .verso-carta {
+    gap: 3px;
+  }
+
   .verso-carta span {
-    font-size: 27px;
+    font-size: clamp(19px, 7vw, 27px);
   }
 
   .verso-carta svg {
-    width: 20px;
+    width: 17px;
+    height: 17px;
+  }
+
+  .mensagem-vitoria,
+  .vitoria-memoria {
+    margin-top: 18px;
+    padding: 18px 12px;
+  }
+
+  .mensagem-vitoria h2,
+  .vitoria-memoria h2 {
+    font-size: 21px;
+  }
+
+  .mensagem-vitoria p,
+  .vitoria-memoria p {
+    font-size: 12px;
+  }
+
+  .mensagem-vitoria span,
+  .vitoria-memoria span {
+    font-size: 11px;
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 380px) {
   .cartao-inicial {
-    padding: 32px 16px;
+    padding: 18px 12px;
+  }
+
+  .decoracao-superior {
+    font-size: 7px;
+    letter-spacing: 1.5px;
+  }
+
+  .cartao-inicial h1 {
+    font-size: 26px;
+  }
+
+  .cartao-inicial h1 span {
+    font-size: 44px;
+  }
+
+  .divisor {
+    margin: 9px 0;
+  }
+
+  .mensagem {
+    font-size: 10px;
+  }
+
+  .assinatura {
+    font-size: 21px;
   }
 
   .lista-fotos {
-    gap: 5px;
+    gap: 4px;
   }
 
   .painel-puzzle,
@@ -1008,10 +1243,53 @@ button:focus-visible {
   }
 
   .tabuleiro-memoria {
-    gap: 6px;
+    gap: 5px;
   }
 
   .estatisticas-memoria {
-    font-size: 11px;
+    font-size: 10px;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 601px) {
+  .tela-inicial {
+    padding-top: 25px;
+    padding-bottom: 25px;
+  }
+
+  .cartao-inicial {
+    width: min(500px, 78vh);
+    padding: 25px;
+  }
+
+  .cartao-inicial h1 {
+    font-size: 36px;
+  }
+
+  .cartao-inicial h1 span {
+    font-size: 55px;
+  }
+
+  .divisor {
+    margin: 10px 0;
+  }
+
+  .mensagem {
+    margin-bottom: 14px;
+  }
+
+  .assinatura {
+    margin-top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
